@@ -3,7 +3,7 @@
 Open [Scan Receipt](https://coolcode.ca/scanreceipt/) to inspect real, dated screenshots and network evidence immediately.
 
 <!-- coolcode:guide -->
-Start with a saved CoolCode receipt, choose Inspect receipt to see its screenshot and network responses, then compare two captures of the same page. Daily first-party captures establish a baseline and build history. The owner-only urlscan workflow accepts configured owned pages and returns provider links; its output is separate from the public browser-capture archive. Use Receipts · Capture and publish with capture_url to add a permanent public browser receipt. Visitors can also import public urlscan Result JSON locally; download receipts to keep local imports.
+The public archive follows Jeffrey Dyer’s own pages. Compare two dates for the same page to see how its screenshot and requests changed. Other domains may supply assets such as fonts. The opening list comes from the published capture schedule. Imports of saved urlscan reports stay in the current tab.
 <!-- /coolcode:guide -->
 
 ## Use the public tool

@@ -16,6 +16,9 @@ def main():
   try:
    with sync_playwright() as p:
     browser=p.chromium.launch();page=browser.new_page(viewport={'width':1440,'height':1000});errors=[];requests=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:requests.append(r.url));page.route('https://coolcode.ca/scanreceipt/evidence/**',lambda route:route.fulfill(path=str(ROOT/'dist/evidence'/route.request.url.rsplit('/',1)[1])));page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/');page.wait_for_function("document.querySelector('#checked').textContent.includes('T')");page.screenshot(path=str(screenshots/'desktop.png'),full_page=True)
+    if ROOT.name=='scanreceipt':
+     assert page.locator('#daily-pages li').count()==len(json.loads((ROOT/'data/current.json').read_text())['capture_urls'])
+     assert page.locator('.hero a[href="#import"]').is_visible()
     if ROOT.name=='maplephish':
      page.locator('#signal-kind').select_option('malware');assert 'URLhaus' in page.locator('#brands').inner_text();page.locator('#signal-kind').select_option('phishing');page.locator('#brands .row-button').first.click();assert page.locator('#aggregate-detail').is_visible()
      row={'id':123,'url':'https://interac-TEST.example/path?token=SECRET','title':'<img src=x onerror=alert(1)>','asn':'AS64500','date':'2026-01-02'};page.locator('#input').fill(json.dumps([row]));page.locator('#import-button').click();assert '1 matching' in page.locator('#result-count').inner_text();page.locator('#rows .row-button').click();assert '<img' in page.locator('#evidence-detail').inner_text();assert 'SECRET' not in page.locator('#rows').inner_text();assert page.locator('img').count()==0

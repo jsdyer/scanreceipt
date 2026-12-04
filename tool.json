@@ -1,7 +1,7 @@
 {
   "id": "scanreceipt",
   "title": "Scan Receipt",
-  "description": "Inspect dated website screenshots and network requests, and compare saved receipts.",
+  "description": "Compare screenshots and page requests from Jeffrey Dyer’s websites over time. View an existing report from another site privately in your tab.",
   "category": "security",
   "tags": [
     "urlscan",
@@ -16,7 +16,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Daily browser captures, owner-selected public receipts and urlscan workflows for twelve owned sites; provider imports stay local.",
+    "detail": "Daily browser captures of selected pages on the developer’s sites. The archive lists its scheduled pages separately from local imports.",
     "cadence": "Daily"
   }
 }
