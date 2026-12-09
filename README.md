@@ -68,3 +68,9 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 The separate schedule guard remains a mitigation, not a scheduling guarantee. The independent [CoolCode refresh watchdog](https://github.com/jsdyer/jsdyer.github.io/blob/main/services/refresh-watchdog/README.md) is maintained in GitHub and uses the generated workflow and freshness registry; do not maintain another target list here. Using it requires installation on a Linux server and GitHub credentials with access to this repository. A generated target does not prove that a private server has adopted it; verify the installed service's report. The guard does not collect data, create dummy commits or change source/check timestamps. Successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Optional PageSpeed history
+
+Add PAGESPEED_API_KEY as a repository Actions secret and restrict it to the PageSpeed Insights API in Google Cloud. Run the regular Pages workflow manually once or wait for the next daily capture. The optional section appears after a successful mobile lab run. Check the step named Optional owned-page mobile performance check for warnings. No separate schedule is needed.
+
+Only pagespeed_url in config.json is submitted, initially the CoolCode homepage. It must be a configured public owned URL. The visitor cannot choose an external target. The script keeps only the date, page, Lighthouse version, score, largest contentful paint and cumulative layout shift. Failed checks retain earlier results. Removing the secret stops future collection. This feature does not use the personal urlscan key.

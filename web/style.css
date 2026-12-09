@@ -4,3 +4,5 @@
 .capture-image{display:block;max-width:100%;height:auto;border:1px solid #c8c8c8;border-radius:8px}.split figure{margin:0;min-width:0}.split figcaption{font-size:.85rem;overflow-wrap:anywhere;margin:.6rem 0}#start input{width:100%;box-sizing:border-box}#start button{margin-top:10px}
 
 #target-settings{overflow-wrap:anywhere;font-size:.875rem}#manage .fine{font-size:.875rem}#manage summary{font-size:.875rem}
+
+#speed-history[hidden]{display:none}#speed-history{overflow-wrap:anywhere}#speed-history select{max-width:100%}#speed-list{padding:0}#speed-list li{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.7rem;padding:.55rem 0;align-items:center}#speed-list meter{width:100%}@media(max-width:600px){#speed-list li{grid-template-columns:1fr;gap:.2rem}}

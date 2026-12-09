@@ -17,6 +17,11 @@ def main():
    with sync_playwright() as p:
     browser=p.chromium.launch();page=browser.new_page(viewport={'width':1440,'height':1000});errors=[];requests=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:requests.append(r.url));page.route('https://coolcode.ca/scanreceipt/evidence/**',lambda route:route.fulfill(path=str(ROOT/'dist/evidence'/route.request.url.rsplit('/',1)[1])));page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/');page.wait_for_function("document.querySelector('#checked').textContent.includes('T')");page.screenshot(path=str(screenshots/'desktop.png'),full_page=True)
     if ROOT.name=='scanreceipt':
+     page.route('**/pagespeed.json',lambda r:r.fulfill(json=[dict(url='https://coolcode.ca/',at='2026-01-02T00:00:00+00:00',version='13.0.0',score=77,lcp=2500,cls=0.1)]))
+     page.reload()
+     page.wait_for_selector('#speed-list meter')
+     page.select_option('#speed-metric','lcp')
+     assert '2.5 s' in page.inner_text('#speed-list')
      assert page.locator('#daily-pages li').count()==len(json.loads((ROOT/'data/current.json').read_text())['capture_urls'])
      assert page.locator('.hero a[href="#import"]').is_visible()
     if ROOT.name=='maplephish':

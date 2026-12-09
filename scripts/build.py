@@ -91,6 +91,8 @@ def build(root=ROOT):
         (stage / ".nojekyll").touch()
         from archive import assemble
         assemble(root, stage)
+        speed=root/"data/pagespeed.json"
+        (stage/"pagespeed.json").write_text(speed.read_text() if speed.exists() else "[]\n")
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)

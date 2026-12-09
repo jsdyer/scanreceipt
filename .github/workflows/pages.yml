@@ -58,6 +58,11 @@ jobs:
         env:
           CAPTURE_URL: ${{ inputs.capture_url }}
         run: python3 scripts/collect.py --target "$CAPTURE_URL"
+      - name: Optional owned-page mobile performance check
+        if: steps.mode.outputs.collect == 'true' && github.ref == 'refs/heads/main'
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: python3 scripts/pagespeed.py
       - name: Test analytical models and source parsers
         run: |
           node --test tests/*.test.mjs
