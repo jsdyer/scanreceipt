@@ -35,6 +35,8 @@ This is a record of one browser visit, not proof of tracking or a security audit
 
 The public site has no shared API proxy or API key. It loads saved evidence and the aggregate CoolCode counter; input values never enter metrics. Its own capture browser blocks that counter. Code is MIT; imported provider evidence remains subject to its source terms. Requests are defanged; evidence URLs are not visited automatically.
 
+Inspect a receipt to move directly to its details. Back to saved receipts returns focus to the selected card. Filtering that card out of the list also closes its details. On narrow screens, scroll the request table sideways to see all columns.
+
 ## Checks
 
 ```sh
